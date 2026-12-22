@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Início · E-commerce{% endblock titulo %}
+
+{% block conteudo %}
+<section class="hero">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <span class="hero-eyebrow mb-4">
+                    <span class="dot" aria-hidden="true"></span>
+                    Novos produtos toda semana
+                </span>
+
+                <h1 class="hero-title text-balance mb-3">
+                    Compre e venda com <span>simplicidade</span>.
+                </h1>
+
+                <p class="lead text-muted-app mb-4 mx-auto" style="max-width: 560px;">
+                    Descubra produtos selecionados, acompanhe seu saldo e gerencie seus itens em um só lugar.
+                </p>
+
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+                    <a href="{{ url_for('produtos') }}" class="btn btn-primary btn-lg px-4">
+                        Ver produtos<i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
+                    </a>
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('cadastro') }}" class="btn btn-ghost btn-lg px-4">Criar conta grátis</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pb-5">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="surface feature">
+                    <i class="fa-solid fa-bolt mb-3" aria-hidden="true"></i>
+                    <h2 class="h6 fw-semibold mb-1">Compra em um clique</h2>
+                    <p class="text-muted-app small mb-0">Confirme a compra e o produto vai direto para a sua conta.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="surface feature">
+                    <i class="fa-solid fa-wallet mb-3" aria-hidden="true"></i>
+                    <h2 class="h6 fw-semibold mb-1">Saldo sempre visível</h2>
+                    <p class="text-muted-app small mb-0">Acompanhe seu saldo em tempo real a cada transação.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="surface feature">
+                    <i class="fa-solid fa-arrow-right-arrow-left mb-3" aria-hidden="true"></i>
+                    <h2 class="h6 fw-semibold mb-1">Revenda fácil</h2>
+                    <p class="text-muted-app small mb-0">Venda seus itens de volta quando quiser, sem burocracia.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock conteudo %}

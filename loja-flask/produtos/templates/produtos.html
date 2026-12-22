@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Produtos · E-commerce{% endblock titulo %}
+
+{% block conteudo %}
+<div class="container">
+
+  <header class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2">
+    <div>
+      <h1 class="page-title h2 mb-1">Produtos disponíveis</h1>
+      <p class="text-muted-app mb-0">{{ itens|length }} {{ 'item' if itens|length == 1 else 'itens' }} no catálogo</p>
+    </div>
+  </header>
+
+  <div class="row g-4">
+
+    <section class="{{ 'col-lg-8' if dono_itens else 'col-12' }}" aria-label="Catálogo">
+      {% if itens %}
+      <div class="row g-3 {{ 'row-cols-1 row-cols-md-2' if dono_itens else 'row-cols-1 row-cols-sm-2 row-cols-lg-3' }}">
+        {% for i in itens %}
+        <div class="col">
+          <article class="surface product-card">
+            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+              <h2 class="product-name">{{ i.nome }}</h2>
+              <span class="tag font-mono">#{{ i.id }}</span>
+            </div>
+
+            <p class="product-desc mb-3">{{ i.descricao }}</p>
+
+            <div class="mt-auto">
+              <div class="product-meta font-mono mb-3">
+                <i class="fa-solid fa-barcode me-1" aria-hidden="true"></i>{{ i.codigodebarra }}
+              </div>
+
+              <div class="d-flex align-items-center justify-content-between gap-2">
+                <span class="product-price">R$ {{ i.preco }}</span>
+                <div class="d-flex gap-2">
+                  <button type="button" class="btn btn-ghost btn-sm"
+                          data-bs-toggle="modal" data-bs-target="#exampleModal-{{ i.id }}"
+                          aria-label="Detalhes de {{ i.nome }}">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm px-3"
+                          data-bs-toggle="modal" data-bs-target="#exampleModalcompra-{{ i.id }}">
+                    Comprar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="surface empty-state">
+        <i class="fa-solid fa-box-open fa-2x mb-3" aria-hidden="true"></i>
+        <p class="mb-0">Nenhum produto disponível no momento.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    {% if dono_itens %}
+    <aside class="col-lg-4" aria-label="Seus produtos">
+      <div class="surface owned-panel">
+        <div class="d-flex justify-content-between align-items-center px-4 pt-4 pb-3">
+          <h2 class="h6 fw-semibold mb-0">Seus produtos</h2>
+          <span class="tag">{{ dono_itens|length }}</span>
+        </div>
+
+        {% for dono_item in dono_itens %}
+        <div class="owned-item d-flex justify-content-between align-items-center gap-3">
+          <div class="min-w-0">
+            <div class="fw-medium text-truncate">{{ dono_item.nome }}</div>
+            <div class="small text-muted-app">R$ {{ dono_item.preco }}</div>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm flex-shrink-0"
+                  data-bs-toggle="modal" data-bs-target="#exampleModalvenda-{{ dono_item.id }}">
+            Vender
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+    </aside>
+    {% endif %}
+
+  </div>
+</div>
+
+{# Modais ficam fora da grade para manter o HTML válido #}
+{% for i in itens %}
+  {% include 'includes/modal.html' %}
+{% endfor %}
+
+{% for dono_item in dono_itens %}
+  {% include 'includes/donomodal.html' %}
+{% endfor %}
+{% endblock conteudo %}

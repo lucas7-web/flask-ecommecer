@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Entrar · E-commerce{% endblock titulo %}
+
+{% block conteudo %}
+<section class="auth-wrapper">
+  <div class="surface auth-card">
+    <div class="mb-4">
+      <span class="auth-icon mb-3" aria-hidden="true"><i class="fa-solid fa-right-to-bracket"></i></span>
+      <h1 class="h4 fw-bold mb-1">Bem-vindo de volta</h1>
+      <p class="text-muted-app small mb-0">Entre com seu usuário e senha para continuar.</p>
+    </div>
+
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="mb-3">
+        {{ form.usuario.label(class="form-label") }}
+        {{ form.usuario(class="form-control" + (" is-invalid" if form.usuario.errors else ""), placeholder="seu_usuario", autocomplete="username", autofocus=true) }}
+        {% for erro in form.usuario.errors %}<div class="field-error">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <div class="mb-4">
+        {{ form.senha.label(class="form-label") }}
+        {{ form.senha(class="form-control" + (" is-invalid" if form.senha.errors else ""), placeholder="••••••••", autocomplete="current-password") }}
+        {% for erro in form.senha.errors %}<div class="field-error">{{ erro }}</div>{% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2">Entrar</button>
+    </form>
+
+    <p class="text-center text-muted-app small mt-4 mb-0">
+      Ainda não tem conta?
+      <a href="{{ url_for('cadastro') }}" class="fw-semibold text-decoration-none">Criar conta</a>
+    </p>
+  </div>
+</section>
+{% endblock conteudo %}

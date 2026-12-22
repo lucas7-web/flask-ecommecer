@@ -1,0 +1,29 @@
+<!-- Modal DE VENDA -->
+<div class="modal fade" id="exampleModalvenda-{{ dono_item.id }}" tabindex="-1" aria-labelledby="vendaLabel-{{ dono_item.id }}" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <form method="post">
+        {{ Venderform.hidden_tag() }}
+        <input id="venda_produto-{{ dono_item.id }}" name="compra_produto" type="hidden" value="{{ dono_item.nome }}">
+
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="vendaLabel-{{ dono_item.id }}">Confirmar venda</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <p class="text-muted-app mb-3">O valor abaixo será creditado no seu saldo e o item sairá da sua conta.</p>
+          <div class="summary-row">
+            <span class="fw-medium">{{ dono_item.nome }}</span>
+            <span class="fw-bold">R$ {{ dono_item.preco }}</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancelar</button>
+          {{ Venderform.submit(class="btn btn-primary px-4") }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
