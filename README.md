@@ -2,8 +2,6 @@
 
 ![Projeto de Estudo](https://img.shields.io/badge/projeto-de%20estudo-blue)
 
-Uma lojinha virtual de mentirinha feita com Flask: você cria uma conta, ganha um saldo fictício, compra produtos e pode revendê-los.
-
 > ⚠️ **Projeto de Estudo.** Este repositório é um laboratório para testar conceitos e aprender. Não é um produto, não vende nada de verdade e não foi feito para produção.
 
 ## 🎯 Objetivo e Aprendizado
